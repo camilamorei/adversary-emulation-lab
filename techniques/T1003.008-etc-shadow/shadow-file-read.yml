@@ -1,0 +1,42 @@
+title: Credential Dumping via /etc/shadow Read
+id: 2f6b9c04-8d71-4e3a-b5a2-1c9e7a0d3f48
+status: experimental
+description: >
+  Detects a process reading /etc/shadow, where the system password hashes live,
+  by an executable that is not one of the known legitimate readers. Attackers
+  read /etc/shadow to crack the hashes offline (John the Ripper, hashcat) after
+  gaining root on a Linux host.
+references:
+  - https://attack.mitre.org/techniques/T1003/008/
+author: camilamorei
+date: 2026-12-11
+tags:
+  - attack.credential-access
+  - attack.t1003.008
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    TargetFilename: '/etc/shadow'
+  filter_legit_readers:
+    Image|endswith:
+      - '/unix_chkpwd'
+      - '/systemd-userwork'
+      - '/systemd'
+      - '/login'
+      - '/sshd'
+      - '/passwd'
+      - '/sudo'
+      - '/su'
+      - '/newgrp'
+      - '/chage'
+      - '/vipw'
+      - '/useradd'
+      - '/usermod'
+      - '/userdel'
+  condition: selection and not filter_legit_readers
+falsepositives:
+  - Backup or configuration management tools that read /etc/shadow
+  - Local security scanners and audit tooling
+level: high

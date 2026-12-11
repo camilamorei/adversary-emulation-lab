@@ -29,7 +29,7 @@ The audit rule is not persistent, so it clears on reboot and leaves the system u
 | Discovery | Local Account Discovery | T1087.001 | [rule](techniques/T1087.001-account-discovery/local-account-discovery.yml) | Done |
 | Execution | Unix Shell | T1059.004 | [rule](techniques/T1059.004-unix-shell/reverse-shell-dev-tcp.yml) | Done |
 | Persistence | Cron | T1053.003 | [rule](techniques/T1053.003-cron/cron-persistence.yml) | Done |
-| Credential Access | /etc/shadow access | T1003.008 | - | Planned |
+| Credential Access | /etc/shadow access | T1003.008 | [rule](techniques/T1003.008-etc-shadow/shadow-file-read.yml) | Done |
 
 Each technique folder holds the Sigma rule, and notes on the attack and the telemetry it produces.
 
