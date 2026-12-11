@@ -27,7 +27,7 @@ The audit rule is not persistent, so it clears on reboot and leaves the system u
 | Tactic | Technique | ATT&CK ID | Detection | Status |
 | --- | --- | --- | --- | --- |
 | Discovery | Local Account Discovery | T1087.001 | [rule](techniques/T1087.001-account-discovery/local-account-discovery.yml) | Done |
-| Execution | Unix Shell | T1059.004 | - | Planned |
+| Execution | Unix Shell | T1059.004 | [rule](techniques/T1059.004-unix-shell/reverse-shell-dev-tcp.yml) | Done |
 | Persistence | Cron | T1053.003 | - | Planned |
 | Credential Access | /etc/shadow access | T1003.008 | - | Planned |
 

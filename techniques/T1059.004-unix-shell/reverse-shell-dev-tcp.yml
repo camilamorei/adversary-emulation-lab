@@ -1,0 +1,23 @@
+title: Reverse Shell via /dev/tcp
+id: 410bf6d4-3ed5-4117-8b43-f2f328b16e1b
+status: experimental
+description: Detects use of the bash /dev/tcp or /dev/udp pseudo-devices on the command line, the built-in way bash opens a network connection with no external tool, used almost exclusively for reverse shells.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: camilamorei
+date: 2026-12-11
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+      - '/dev/tcp/'
+      - '/dev/udp/'
+  condition: selection
+falsepositives:
+  - Rare legitimate scripts that use bash network redirection for health checks
+level: high
