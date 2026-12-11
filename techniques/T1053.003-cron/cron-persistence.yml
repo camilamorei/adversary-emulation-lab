@@ -1,0 +1,36 @@
+title: Cron Job Persistence
+id: 7c3a1e9d-5b4f-4a2c-9e16-2f8d6b0a4c71
+status: experimental
+description: >
+  Detects persistence via cron, either by writing a job file into a cron
+  directory (/etc/cron.d, /etc/cron.*, /etc/crontab, /var/spool/cron) or by
+  running the crontab binary to install a job. Attackers abuse cron to survive
+  reboots and get a recurring callback after gaining access to a Linux host.
+references:
+  - https://attack.mitre.org/techniques/T1053/003/
+author: camilamorei
+date: 2026-12-11
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+detection:
+  selection_cron_dirs:
+    TargetFilename|contains:
+      - '/etc/cron.d/'
+      - '/etc/cron.hourly/'
+      - '/etc/cron.daily/'
+      - '/etc/cron.weekly/'
+      - '/etc/cron.monthly/'
+      - '/var/spool/cron/'
+  selection_cron_files:
+    TargetFilename|endswith:
+      - '/etc/crontab'
+  selection_crontab_exec:
+    Image|endswith: '/crontab'
+  condition: selection_cron_dirs or selection_cron_files or selection_crontab_exec
+falsepositives:
+  - Package installs that drop cron jobs (for example logrotate, sysstat)
+  - Administrators scheduling legitimate jobs with crontab
+level: medium
